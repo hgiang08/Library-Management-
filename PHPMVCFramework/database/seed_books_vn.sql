@@ -1,0 +1,65 @@
+-- Dữ liệu mẫu: 5 thể loại & 50 quyển sách Việt Nam đầy đủ thông tin và ảnh bìa
+SET NAMES utf8mb4;
+USE `library_management`;
+
+-- 1. Thêm 5 thể loại sách Việt Nam
+INSERT INTO `categories` (`id`, `name`) VALUES
+(1, 'Văn học Việt Nam kinh điển'),
+(2, 'Văn học Việt Nam hiện đại'),
+(3, 'Thiếu nhi & Tuổi học trò'),
+(4, 'Lịch sử & Văn hóa Việt Nam'),
+(5, 'Kỹ năng, Kinh tế & Công nghệ')
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+
+-- 2. Thêm 50 quyển sách Việt Nam đầy đủ thông tin và ảnh bìa
+INSERT INTO `books` (`category_id`, `title`, `author`, `publisher`, `publication_year`, `total_quantity`, `available_quantity`, `image`, `description`, `status`) VALUES
+(1, 'Số Đỏ', 'Vũ Trọng Phụng', 'NXB Văn học', 1936, 12, 10, 'sach_01.jpg', 'Tiểu thuyết trào phúng sắc bén xoay quanh nhân vật Xuân Tóc Đỏ, phơi bày bộ mặt giả dối, lố lăng của xã hội thượng lưu thành thị Việt Nam thời thuộc địa.', 'available'),
+(1, 'Tắt Đèn', 'Ngô Tất Tố', 'NXB Văn học', 1939, 10, 8, 'sach_02.jpg', 'Tác phẩm hiện thực phê phán tiêu biểu khắc họa nỗi thống khổ cùng cực và sức phản kháng mãnh liệt của chị Dậu dưới ách sưu thuế nặng nề thời phong kiến nửa thực dân.', 'available'),
+(1, 'Chí Phèo', 'Nam Cao', 'NXB Văn học', 1941, 14, 12, 'sach_03.jpg', 'Bi kịch bị tha hóa và khát vọng làm người lương thiện đầy ám ảnh của người nông dân nghèo làng Vũ Đại, kiệt tác truyện ngắn hiện thực của Nam Cao.', 'available'),
+(1, 'Lão Hạc', 'Nam Cao', 'NXB Văn học', 1943, 10, 9, 'sach_04.jpg', 'Câu chuyện xúc động về tình phụ tử sâu nặng, lòng tự trọng cao quý và số phận nghiệt ngã của người nông dân Việt Nam trước Cách mạng tháng Tám.', 'available'),
+(1, 'Sống Mòn', 'Nam Cao', 'NXB Văn học', 1956, 8, 7, 'sach_05.jpg', 'Bi kịch tinh thần dai dẳng của người trí thức tiểu tư sản nghèo bị cuốn vào gánh nặng cơm áo gạo tiền, dần đánh mất lý tưởng và khát vọng tuổi trẻ.', 'available'),
+(1, 'Bỉ Vỏ', 'Nguyên Hồng', 'NXB Văn học', 1938, 8, 8, 'sach_06.jpg', 'Cuộc đời lưu lạc đầy nước mắt của Tám Bính từ cô gái quê chất phác bị xã hội bất công xô đẩy vào con đường giang hồ nơi đất cảng Hải Phòng.', 'available'),
+(1, 'Những Ngày Thơ Ấu', 'Nguyên Hồng', 'NXB Văn học', 1940, 9, 9, 'sach_07.jpg', 'Tập hồi ký chân thực và giàu cảm xúc về tuổi thơ cay đắng, thiếu thốn nhưng luôn chan chứa tình yêu thương mãnh liệt dành cho mẹ của cậu bé Hồng.', 'available'),
+(1, 'Vang Bóng Một Thời', 'Nguyễn Tuân', 'NXB Văn học', 1940, 7, 6, 'sach_08.jpg', 'Tập truyện ngắn tài hoa tôn vinh vẻ đẹp phong nhã, khí phách thanh cao và những thú chơi nghệ thuật tao nhã của một thời quá vãng.', 'available'),
+(1, 'Bước Đường Cùng', 'Nguyễn Công Hoan', 'NXB Văn học', 1938, 8, 8, 'sach_09.jpg', 'Bức tranh hiện thực chân thực về quá trình bần cùng hóa và sự vùng lên của anh Pha cùng người nông dân Việt Nam trước năm 1945.', 'available'),
+(1, 'Giông Tố', 'Vũ Trọng Phụng', 'NXB Văn học', 1936, 7, 7, 'sach_10.jpg', 'Tiểu thuyết hiện thực phơi bày thế giới đen tối, tham lam và suy đồi đạo đức xoay quanh gia đình tên trọc phú quyền thế Nghị Hách.', 'available'),
+(2, 'Mắt Biếc', 'Nguyễn Nhật Ánh', 'NXB Trẻ', 1990, 15, 11, 'sach_11.jpg', 'Chuyện tình đơn phương trong trẻo, thủy chung nhưng đầy day dứt của chàng trai Ngạn dành cho cô bạn thuở nhỏ Hà Lan ở ngôi làng Đo Đo.', 'available'),
+(2, 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh', 'Nguyễn Nhật Ánh', 'NXB Trẻ', 2010, 14, 12, 'sach_12.jpg', 'Nhật ký tuổi thơ hồn nhiên, giàu cảm xúc về tình anh em, tình bạn và những rung động đầu đời trong trẻo nơi làng quê miền Trung nghèo khó.', 'available'),
+(2, 'Cho Tôi Xin Một Vé Đi Tuổi Thơ', 'Nguyễn Nhật Ánh', 'NXB Trẻ', 2008, 12, 10, 'sach_13.jpg', 'Chuyến du hành ngược thời gian đầy hóm hỉnh và sâu lắng, đưa người lớn trở về thế giới ngây thơ qua lăng kính tinh nghịch của cậu bé Mùi.', 'available'),
+(2, 'Cô Gái Đến Từ Hôm Qua', 'Nguyễn Nhật Ánh', 'NXB Trẻ', 1989, 10, 9, 'sach_14.jpg', 'Mối tình học trò ngọt ngào, bất ngờ giữa Thư và Việt An đan xen khéo léo cùng những ký ức tuổi thơ đáng yêu của cậu bé và cô bạn Tiểu Li.', 'available'),
+(2, 'Cánh Đồng Bất Tận', 'Nguyễn Ngọc Tư', 'NXB Trẻ', 2005, 10, 8, 'sach_15.jpg', 'Tác phẩm thấm đẫm hơi thở miền Tây Nam Bộ về nỗi cô đơn, lòng hận thù và khát khao được yêu thương giữa những phận người trôi nổi trên sông nước.', 'available'),
+(2, 'Nỗi Buồn Chiến Tranh', 'Bảo Ninh', 'NXB Trẻ', 1990, 9, 7, 'sach_16.jpg', 'Góc nhìn sâu sắc, đầy nhân bản về ký ức chiến tranh khốc liệt và những vết thương tinh thần dai dẳng thời hậu chiến qua dòng hồi tưởng của người lính Kiên.', 'available'),
+(2, 'Nắng Đồng Bằng', 'Chu Lai', 'NXB Văn học', 1978, 7, 7, 'sach_17.jpg', 'Tiểu thuyết hào hùng và lãng mạn khắc họa cuộc chiến đấu gian khổ, bền bỉ của những người lính đặc công vùng ven Sài Gòn.', 'available'),
+(2, 'Mùa Lạc', 'Nguyễn Khải', 'NXB Văn học', 1960, 6, 6, 'sach_18.jpg', 'Hành trình tìm lại niềm tin, tình yêu và sức sống mới của những con người lao động bình dị trên nông trường Điện Biên sau ngày hòa bình.', 'available'),
+(2, 'Vừa Nhắm Mắt Vừa Mở Cửa Sổ', 'Nguyễn Ngọc Thuần', 'NXB Trẻ', 2004, 11, 10, 'sach_19.jpg', 'Tác phẩm giàu chất thơ và lòng nhân ái về cách cảm nhận thế giới, thiên nhiên và tình yêu thương bằng tất cả các giác quan tinh tế.', 'available'),
+(2, 'Còn Chút Gì Để Nhớ', 'Nguyễn Nhật Ánh', 'NXB Trẻ', 1988, 9, 8, 'sach_20.jpg', 'Kỷ niệm tuổi trẻ, tình bạn chân thành và nỗi nhớ khôn nguôi của chàng sinh viên Chương giữa nhịp sống Sài Gòn thập niên 1970.', 'available'),
+(3, 'Dế Mèn Phiêu Lưu Ký', 'Tô Hoài', 'NXB Kim Đồng', 1941, 15, 13, 'sach_21.jpg', 'Hành trình phiêu lưu kỳ thú qua thế giới loài vật sống động cùng những bài học trưởng thành, tình bạn và lòng nhân ái sâu sắc của chú Dế Mèn.', 'available'),
+(3, 'Đất Rừng Phương Nam', 'Đoàn Giỏi', 'NXB Kim Đồng', 1957, 12, 10, 'sach_22.jpg', 'Cuộc phiêu lưu hào sảng của cậu bé An đi tìm cha giữa thiên nhiên hoang sơ trù phú và những con người nghĩa khí miền Tây Nam Bộ.', 'available'),
+(3, 'Tuổi Thơ Dữ Dội', 'Phùng Quán', 'NXB Kim Đồng', 1988, 12, 11, 'sach_23.jpg', 'Bản tráng ca bi tráng và đầy cảm động về những chiến sĩ thiếu niên trinh sát tuổi mười ba trong cuộc kháng chiến chống Pháp tại Huế.', 'available'),
+(3, 'Kính Vạn Hoa', 'Nguyễn Nhật Ánh', 'NXB Kim Đồng', 1995, 14, 12, 'sach_24.jpg', 'Bộ truyện học trò vui nhộn, tinh nghịch và ấm áp tình bạn xoay quanh bộ ba Quý Ròm thông minh, Tiểu Long tốt bụng và nhỏ Hạnh uyên bác.', 'available'),
+(3, 'Quê Nội', 'Võ Quảng', 'NXB Kim Đồng', 1974, 8, 8, 'sach_25.jpg', 'Ký ức êm đềm, tươi sáng về làng quê Hòa Phước bên dòng sông Thu Bồn thơ mộng trong những ngày đầu sau Cách mạng tháng Tám.', 'available'),
+(3, 'Góc Sân Và Khoảng Trời', 'Trần Đăng Khoa', 'NXB Kim Đồng', 1968, 10, 9, 'sach_26.jpg', 'Tập thơ thiếu nhi kinh điển mang góc nhìn trong trẻo, hồn nhiên và giàu nhạc điệu về làng quê, gia đình và đất nước Việt Nam.', 'available'),
+(3, 'Búp Sen Xanh', 'Sơn Tùng', 'NXB Kim Đồng', 1982, 10, 9, 'sach_27.jpg', 'Tiểu thuyết lịch sử giàu cảm xúc tái hiện thời niên thiếu ở làng Sen, Huế và hành trình ra đi tìm đường cứu nước của Chủ tịch Hồ Chí Minh.', 'available'),
+(3, 'Lá Cờ Thêu Sáu Chữ Vàng', 'Nguyễn Huy Tưởng', 'NXB Kim Đồng', 1960, 9, 8, 'sach_28.jpg', 'Tấm gương yêu nước rực sáng và khí phách anh hùng của thiếu niên Trần Quốc Toản trong cuộc kháng chiến chống quân Nguyên Mông.', 'available'),
+(3, 'Hạ Đỏ', 'Nguyễn Nhật Ánh', 'NXB Trẻ', 1991, 9, 9, 'sach_29.jpg', 'Mùa hè rực rỡ sắc phượng và đầy kỷ niệm ngọt ngào của cậu học trò Chương khi về vùng quê miền Trung nghỉ hè cùng bạn bè.', 'available'),
+(3, 'Ngồi Khóc Trên Cây', 'Nguyễn Nhật Ánh', 'NXB Trẻ', 2013, 10, 9, 'sach_30.jpg', 'Câu chuyện cảm động và giàu tính nhân văn về tình cảm trong sáng giữa chàng sinh viên Đông và cô bé Rùa giữa núi rừng quê hương.', 'available'),
+(4, 'Việt Nam Sử Lược', 'Trần Trọng Kim', 'NXB Kim Đồng', 1920, 12, 10, 'sach_31.jpg', 'Bộ thông sử Việt Nam bằng chữ Quốc ngữ súc tích, mạch lạc và dễ đọc, khái quát lịch sử dân tộc từ thời Hồng Bàng đến đầu thế kỷ 20.', 'available'),
+(4, 'Đại Việt Sử Ký Toàn Thư', 'Ngô Sĩ Liên', 'NXB Khoa học Xã hội', 1697, 6, 5, 'sach_32.jpg', 'Bộ quốc sử đồ sộ và giá trị bậc nhất, ghi chép toàn diện tiến trình lịch sử, chính trị và xã hội các triều đại phong kiến Việt Nam.', 'available'),
+(4, 'Việt Nam Phong Tục', 'Phan Kế Bính', 'NXB Văn học', 1915, 9, 8, 'sach_33.jpg', 'Công trình khảo cứu giá trị ghi lại tỉ mỉ lễ nghi, tập quán, gia lễ, hương ước và nếp sinh hoạt cổ truyền đặc sắc của người Việt.', 'available'),
+(4, 'Cơ Sở Văn Hóa Việt Nam', 'Trần Ngọc Thêm', 'NXB Giáo dục', 1999, 10, 9, 'sach_34.jpg', 'Giáo trình nền tảng hệ thống hóa đặc trưng văn hóa truyền thống Việt Nam từ nhận thức, tổ chức cộng đồng đến ứng xử với tự nhiên và xã hội.', 'available'),
+(4, 'Tìm Về Bản Sắc Văn Hóa Việt Nam', 'Trần Ngọc Thêm', 'NXB Tổng hợp TP.HCM', 1996, 8, 7, 'sach_35.jpg', 'Công trình nghiên cứu chiều sâu về cội nguồn, cấu trúc và quy luật vận động tạo nên bản sắc độc đáo của nền văn hóa Việt Nam.', 'available'),
+(4, 'Thương Nhớ Mười Hai', 'Vũ Bằng', 'NXB Văn học', 1971, 9, 8, 'sach_36.jpg', 'Tập tùy bút tinh tế gửi gắm nỗi nhớ da diết về thiên nhiên, ẩm thực và phong vị đặc trưng của mười hai tháng đất Bắc.', 'available'),
+(4, 'Hà Nội Băm Sáu Phố Phường', 'Thạch Lam', 'NXB Văn học', 1943, 10, 9, 'sach_37.jpg', 'Những trang viết nhẹ nhàng, sâu lắng khắc họa linh hồn phố cổ, nếp sống thanh lịch và tinh hoa ẩm thực Hà Nội xưa.', 'available'),
+(4, 'Sài Gòn Năm Xưa', 'Vương Hồng Sển', 'NXB Tổng hợp TP.HCM', 1960, 8, 8, 'sach_38.jpg', 'Kho tư liệu sống động, giàu chất Nam Bộ về địa danh, phong tục, kiến trúc và đời sống văn hóa con người Sài Gòn - Gia Định xưa.', 'available'),
+(4, 'Lịch Sử Việt Nam Bằng Tranh', 'Trần Bạch Đằng', 'NXB Trẻ', 1994, 12, 11, 'sach_39.jpg', 'Bộ sách tái hiện các dấu mốc hào hùng của dân tộc Việt Nam một cách trực quan, sinh động và gần gũi với độc giả nhiều thế hệ.', 'available'),
+(4, 'Ngàn Năm Áo Mũ', 'Trần Quang Đức', 'NXB Thế Giới', 2013, 7, 6, 'sach_40.jpg', 'Công trình khảo cứu công phu và chuẩn xác về lịch sử trang phục cung đình và dân gian Việt Nam qua các triều đại từ năm 1009 đến 1945.', 'available'),
+(5, 'Tuổi Trẻ Đáng Giá Bao Nhiêu', 'Rosie Nguyễn', 'NXB Hội Nhà Văn', 2016, 15, 12, 'sach_41.jpg', 'Cẩm nang truyền cảm hứng giúp người trẻ Việt định hướng học tập, trải nghiệm, xây dựng thói quen đọc sách và phát triển bản thân bền vững.', 'available'),
+(5, 'Cà Phê Cùng Tony', 'Tony Buổi Sáng', 'NXB Trẻ', 2014, 14, 11, 'sach_42.jpg', 'Tập hợp các bài viết hài hước, gần gũi chia sẻ bài học khởi nghiệp, tư duy hội nhập quốc tế và thái độ sống tích cực cho giới trẻ.', 'available'),
+(5, 'Trên Đường Băng', 'Tony Buổi Sáng', 'NXB Trẻ', 2015, 14, 13, 'sach_43.jpg', 'Hành trang tinh thần chuẩn bị cho các bạn trẻ Việt rèn luyện kỷ luật, bản lĩnh để tự tin bước vào đời và vươn ra thế giới.', 'available'),
+(5, 'Hiểu Về Trái Tim', 'Minh Niệm', 'NXB Tổng hợp TP.HCM', 2010, 12, 10, 'sach_44.jpg', 'Những chiêm nghiệm sâu sắc và dịu dàng về cảm xúc, khổ đau, hạnh phúc và nghệ thuật chữa lành nội tâm giữa đời sống hiện đại.', 'available'),
+(5, 'Đúng Việc', 'Giản Tư Trung', 'NXB Tri Thức', 2015, 10, 9, 'sach_45.jpg', 'Góc nhìn khai phóng về giá trị làm người, làm dân, làm việc và nghệ thuật lãnh đạo dựa trên sự tử tế, tri thức và trách nhiệm.', 'available'),
+(5, 'Muôn Kiếp Nhân Sinh', 'Nguyên Phong', 'NXB Tổng hợp TP.HCM', 2020, 12, 10, 'sach_46.jpg', 'Câu chuyện trải nghiệm đa chiều về quy luật nhân quả, luân hồi và những bài học tỉnh thức sâu sắc cho con người trong thời đại biến động.', 'available'),
+(5, 'Hành Trình Về Phương Đông', 'Nguyên Phong', 'NXB Hồng Đức', 1974, 10, 9, 'sach_47.jpg', 'Hành trình khám phá triết lý phương Đông cổ xưa và những giá trị tâm linh sâu xa trong cuộc đối thoại giữa khoa học và đức tin.', 'available'),
+(5, 'Code Dạo Ký Sự', 'Phạm Huy Hoàng', 'NXB Dân Trí', 2018, 12, 11, 'sach_48.jpg', 'Chia sẻ thực tế, dí dỏm về nghề lập trình viên, lộ trình học công nghệ thông tin và kỹ năng phát triển sự nghiệp bền vững trong ngành IT.', 'available'),
+(5, 'Nếu Biết Trăm Năm Là Hữu Hạn', 'Phạm Lữ Ân', 'NXB Hội Nhà Văn', 2012, 11, 10, 'sach_49.jpg', 'Tập tản văn lắng đọng giúp người đọc trân trọng thời gian, tuổi trẻ, gia đình và những giá trị giản dị nhưng quý giá quanh mình.', 'available'),
+(5, 'Bức Xúc Không Làm Ta Vô Can', 'Đặng Hoàng Giang', 'NXB Hội Nhà Văn', 2015, 9, 8, 'sach_50.jpg', 'Góc nhìn phản biện sắc sảo, thẳng thắn về các vấn đề xã hội, văn hóa ứng xử và trách nhiệm công dân tại Việt Nam đương đại.', 'available');
