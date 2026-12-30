@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng ký tài khoản</title>
+    <title>Register</title>
     <link rel="stylesheet" href="auth.css">
 </head>
 <body class="auth-page">
     <div class="auth-card">
-        <h1>Đăng ký tài khoản</h1>
+        <h1>Regiser</h1>
 
         <form method="post" action="">
             <div class="form-group">
-                <label for="full_name">Họ và tên</label>
+                <label for="full_name">Full name</label>
                 <input type="text" id="full_name" name="full_name" required>
             </div>
 
             <div class="form-group">
-                <label for="username">Tên đăng nhập</label>
+                <label for="username">Username</label>
                 <input type="text" id="username" name="username" required>
             </div>
 
@@ -27,25 +27,25 @@
             </div>
 
             <div class="form-group">
-                <label for="phone">Số điện thoại</label>
+                <label for="phone">Phone number</label>
                 <input type="text" id="phone" name="phone">
             </div>
 
             <div class="form-group">
-                <label for="password">Mật khẩu</label>
+                <label for="password">Password</label>
                 <input type="password" id="password" name="password" required minlength="6">
             </div>
 
             <div class="form-group">
-                <label for="confirm_password">Nhập lại mật khẩu</label>
+                <label for="confirm_password">Confirm Password</label>
                 <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
             </div>
 
-            <button type="submit" class="btn btn-primary btn-full">Đăng ký</button>
+            <button type="submit" class="btn btn-primary btn-full">Register</button>
         </form>
 
         <div class="auth-links">
-            <div>Đã có tài khoản? <a href="login.php">Đăng nhập</a></div>
+            <div>Already have an account? <a href="login.php">Login</a></div>
         </div>
     </div>
 </body>
