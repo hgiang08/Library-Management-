@@ -1,52 +1,57 @@
+<?php
+// Paste your old login handling code here, if any
+$error = $error ?? '';
+?>
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng ký tài khoản</title>
-    <link rel="stylesheet" href="auth.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up</title>
+<link rel="stylesheet" href="auth.css">
 </head>
-<body class="auth-page">
-    <div class="auth-card">
-        <h1>Đăng ký tài khoản</h1>
-
-        <form method="post" action="">
-            <div class="form-group">
-                <label for="full_name">Họ và tên</label>
-                <input type="text" id="full_name" name="full_name" required>
-            </div>
-
-            <div class="form-group">
-                <label for="username">Tên đăng nhập</label>
-                <input type="text" id="username" name="username" required>
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-
-            <div class="form-group">
-                <label for="phone">Số điện thoại</label>
-                <input type="text" id="phone" name="phone">
-            </div>
-
-            <div class="form-group">
-                <label for="password">Mật khẩu</label>
-                <input type="password" id="password" name="password" required minlength="6">
-            </div>
-
-            <div class="form-group">
-                <label for="confirm_password">Nhập lại mật khẩu</label>
-                <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full">Đăng ký</button>
-        </form>
-
-        <div class="auth-links">
-            <div>Đã có tài khoản? <a href="login.php">Đăng nhập</a></div>
-        </div>
+<body>
+<main class="page">
+  <section class="left">
+    <div class="brand">
+      <div class="logo">L</div>
+      <strong>Library Management System</strong>
     </div>
+    <h1>Manage books, borrowing & returns, and track overdue items accurately.</h1>
+  </section>
+
+  <section class="right">
+    <div class="card"> 
+      <h2>Sign up</h2>
+      <?php if ($error): ?>
+        <p class="error"><?= htmlspecialchars($error) ?></p>
+      <?php endif; ?>
+
+      <form method="post">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" autocomplete="name" required>
+
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" autocomplete="email" required>
+
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" name="phone" autocomplete="tel" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" autocomplete="new-password" required>
+
+        <label for="confirm_password">Confirm password</label>
+        <input id="confirm_password" type="password" name="confirm_password" autocomplete="new-password" required>
+
+        <button type="submit">Sign up</button>
+      </form>
+
+      <p class="register">Already have an account? <a href="login.php">Log in</a></p>
+    </div>
+  </section>
+</main>
 </body>
 </html>
