@@ -5,17 +5,32 @@ $error = $error ?? '';
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Log in</title>
-<link rel="stylesheet" href="auth.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="auth.css">
 </head>
-<body>
-<main class="page">
-  <section class="left">
-    <div class="brand">
-      <div class="logo">L</div>
-      <strong>Library Management System</strong>
+<body class="auth-page">
+    <div class="auth-card">
+        <h1>Login</h1>
+
+        <form method="post" action="">
+            <div class="form-group">
+                <label for="username">Username or email</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+
+        <div class="auth-links">
+            <div>Don't have an account?? <a href="register.php">Regsiter</a></div>
+        </div>
     </div>
     <h1>Manage books, borrowing &amp; returns, and track overdue items accurately.</h1>
   </section>
